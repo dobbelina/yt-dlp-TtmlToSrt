@@ -10,7 +10,11 @@ Place the files next to yt-dlp.exe like this:
     yt-dlp-plugins/TtmlToSrt/yt_dlp_plugins/postprocessor/stpp.py
 
 ## Usage
-    yt-dlp --write-subs --sub-langs sv --use-postprocessor TtmlToSrt:when=before_dl URL
+    yt-dlp --write-subs --sub-langs en --use-postprocessor TtmlToSrt:when=before_dl URL
+
+To embed the subtitles in the video:
+
+    yt-dlp --write-subs --sub-langs en --embed-subs --merge-output-format mp4 --use-postprocessor TtmlToSrt:when=before_dl URL    
 
 ## Limitations
 - Text subtitles only; styling and positioning are dropped
