@@ -27,7 +27,8 @@ Don't add `--convert-subs`, as it sends the file to FFmpeg, which can't read MP4
 - Each `<p>` needs its own `begin` and `end`
 - Times must count from the start of the video
 - Tested on a limited number of streams
-- Download here: [TtmlToSrt.zip](https://github.com/dobbelina/yt-dlp-TtmlToSrt/releases/download/v.1/TtmlToSrt.zip)
+
+Download here: [TtmlToSrt.zip](https://github.com/dobbelina/yt-dlp-TtmlToSrt/releases/download/v.1/TtmlToSrt.zip)
 
 This repository contains a plugin package for [yt-dlp](https://github.com/yt-dlp/yt-dlp#readme). 
 
