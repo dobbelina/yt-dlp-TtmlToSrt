@@ -5,7 +5,7 @@ It is mainly for TTML inside fragmented MP4 (DASH `stpp`), which
 FFmpeg can't convert, and tolerates some truncated XML.
 
 ## Installation
-Place `stpp.py` next to yt-dlp.exe in this folder structure:
+Extract the zip file folder next to yt-dlp.exe in this folder structure:
 
     yt-dlp-plugins/TtmlToSrt/yt_dlp_plugins/postprocessor/stpp.py
 
