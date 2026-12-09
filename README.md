@@ -22,11 +22,11 @@ Replace `en` with the language you want, for example `sv`. Use `yt-dlp --list-su
 
 Don't add `--convert-subs`, as it sends the file to FFmpeg, which can't read MP4-wrapped TTML.
 
-## Limitations
-- Text subtitles only; styling and positioning are dropped
-- Each `<p>` needs its own `begin` and `end`
-- Times must count from the start of the video
-- Tested on a limited number of streams
+## Limitations  
+* **Text subtitles only:** Styling, colors, and screen positioning are omitted.
+* **Explicit cue timing required:** Each `<p>` tag requires a `begin` attribute alongside either `end`, `dur`, or `frameRateMultiplier` support.
+* **Video-relative timestamps:** Timestamps must be relative to the start of the video (`00:00:00`).
+* **Limited stream testing:** Tested on a selection of DASH `stpp` streams.
 
 Download here: [TtmlToSrt.zip](https://github.com/dobbelina/yt-dlp-TtmlToSrt/releases/download/v.1/TtmlToSrt.zip)
 
