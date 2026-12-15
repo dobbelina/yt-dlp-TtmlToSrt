@@ -1,8 +1,8 @@
 # yt-dlp-TtmlToSrt
 
-A yt-dlp postprocessor plugin that converts TTML subtitles to SRT.
-It is mainly for TTML inside fragmented MP4 (DASH `stpp`), which
-FFmpeg can't convert, and tolerates some truncated XML.
+A `yt-dlp` postprocessor plugin that converts TTML subtitles—mainly TTML inside fragmented MP4 (DASH `stpp`), as well as standalone `.ttml` and `.dfxp`—to `.srt`.
+
+It tolerates truncated XML across MP4 segments, merges split cues across segment borders, and supports UTF-8/UTF-16, `frameRate`/`tickRate` settings, and `<body>`/`<div>` time offsets.
 
 ## Installation
 Extract the zip file folder next to yt-dlp.exe in this folder structure:
@@ -11,16 +11,19 @@ Extract the zip file folder next to yt-dlp.exe in this folder structure:
 
 Run `yt-dlp -v` and check that `TtmlToSrtPP` is listed among the plugins.
 
-## Usage
-    yt-dlp --write-subs --sub-langs en --skip-download --use-postprocessor TtmlToSrt:when=before_dl URL
 
-To embed the subtitles in the video:
+## Download video and convert subtitles to SRT:  
+Use `:when=before_dl` so the plugin runs before video downloads and before `yt-dlp`'s built-in FFmpeg subtitle converter.  
 
-    yt-dlp --write-subs --sub-langs en --embed-subs --merge-output-format mp4 --use-postprocessor TtmlToSrt:when=before_dl URL
+    yt-dlp --write-subs --use-postprocessor TtmlToSrt:when=before_dl URL
 
-Replace `en` with the language you want, for example `sv`. Use `yt-dlp --list-subs URL` to see what's available.
+## Download and convert subtitles only (`--skip-download`):
 
-Don't add `--convert-subs`, as it sends the file to FFmpeg, which can't read MP4-wrapped TTML.
+    yt-dlp --skip-download --write-subs --use-postprocessor TtmlToSrt:when=before_dl URL
+
+## Convert Srt to another format (e.g. `.vtt` or `.ass`) via FFmpeg:
+
+    yt-dlp --write-subs --convert-subs vtt --use-postprocessor TtmlToSrt:when=before_dl URL
 
 ## Limitations  
 * **Text subtitles only:** Styling, colors, and screen positioning are omitted.
